@@ -8,6 +8,7 @@
           "title": "Linter",
           "repos": [
             { "name": "declscope", "highlight": true },
+            { "name": "laravel-go-lint", "highlight": true, "language": "Go" },
             "molint",
             "errlogreturn",
             "txbypass",
@@ -56,9 +57,9 @@
     {
       "title": "TypeScript",
       "repos": [
-        { "name": "you-are-llm", "highlight": true },
+        "FILTER_VALIDATE_EMAIL.js",
         "axios-case-converter",
-        "FILTER_VALIDATE_EMAIL.js"
+        "you-are-llm"
       ]
     },
     {
