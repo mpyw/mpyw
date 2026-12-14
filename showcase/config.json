@@ -21,7 +21,7 @@
           "title": "Library",
           "repos": [
             { "name": "dbstick", "highlight": true },
-            { "name": "collect", "highlight": true },
+            { "name": "collect", "highlight": true, "language": "Go" },
             "feature",
             "go-skill-embed",
             "whisper.go",
