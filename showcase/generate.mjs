@@ -234,9 +234,11 @@ const main = async () => {
 
   // A repository is either a bare name or `{ name, highlight, language }`. A
   // bare name means the profile owner's repository; anything else is written
-  // in full, which is also how it is labelled on the card. `language`
-  // overrides the one GitHub reports, for a repository whose largest language
-  // is not the one it is listed under.
+  // in full, which is also how it is labelled on the card. A group's
+  // `language` applies to every repository under it, nested groups included,
+  // and a repository's own `language` overrides that. Either one replaces the
+  // language GitHub reports, which follows byte counts: a Go repository that
+  // carries Lean proofs or a TypeScript frontend can be reported as those.
   const qualify = (name) => (name.includes('/') ? name : `${owner}/${name}`)
   const displayName = (fullName) =>
     fullName.startsWith(`${owner}/`) ? fullName.slice(owner.length + 1) : fullName
@@ -245,16 +247,17 @@ const main = async () => {
 
   // A group holds either repositories or nested groups, one level deep in
   // practice but resolved recursively so the shape is not pinned down here.
-  const resolve_ = async (group) => {
+  const resolve_ = async (group, inherited) => {
     const resolved = { title: group.title }
+    const groupLanguage = group.language ?? inherited
     if (group.groups) {
       resolved.groups = []
-      for (const child of group.groups) resolved.groups.push(await resolve_(child))
+      for (const child of group.groups) resolved.groups.push(await resolve_(child, groupLanguage))
     }
     if (group.repos) {
       resolved.repos = []
       for (const entry of group.repos) {
-        const { name, highlight = false, language } = typeof entry === 'string' ? { name: entry } : entry
+        const { name, highlight = false, language = groupLanguage } = typeof entry === 'string' ? { name: entry } : entry
         const repo = await fetchRepo(qualify(name))
         repo.displayName = displayName(repo.full_name)
         repo.highlight = highlight
