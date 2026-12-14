@@ -3,12 +3,13 @@
   "groups": [
     {
       "title": "Go",
+      "language": "Go",
       "groups": [
         {
           "title": "Linter",
           "repos": [
             { "name": "declscope", "highlight": true },
-            { "name": "laravel-go-lint", "highlight": true, "language": "Go" },
+            { "name": "laravel-go-lint", "highlight": true },
             "molint",
             "errlogreturn",
             "txbypass",
@@ -21,7 +22,7 @@
           "title": "Library",
           "repos": [
             { "name": "dbstick", "highlight": true },
-            { "name": "collect", "highlight": true, "language": "Go" },
+            { "name": "collect", "highlight": true },
             "feature",
             "go-skill-embed",
             "whisper.go",
@@ -35,7 +36,7 @@
           "repos": [
             { "name": "suve", "highlight": true },
             { "name": "tepra.tm2", "highlight": true },
-            { "name": "pkgsight", "language": "Go" },
+            "pkgsight",
             "ctxweaver",
             "sql-http-proxy",
             "moneyforward-paypaysec-bridge-action",
@@ -47,6 +48,7 @@
     },
     {
       "title": "Rust",
+      "language": "Rust",
       "repos": [
         "rust-skill-embed",
         "sea-query-common-like",
@@ -56,6 +58,7 @@
     },
     {
       "title": "TypeScript",
+      "language": "TypeScript",
       "repos": [
         "FILTER_VALIDATE_EMAIL.js",
         "axios-case-converter",
@@ -64,6 +67,7 @@
     },
     {
       "title": "PHP",
+      "language": "PHP",
       "groups": [
         {
           "title": "Laravel",
