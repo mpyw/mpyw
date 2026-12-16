@@ -10,9 +10,9 @@
           "repos": [
             { "name": "declscope", "highlight": true },
             { "name": "laravel-go-lint", "highlight": true },
-            "molint",
-            "errlogreturn",
-            "txbypass",
+            { "name": "molint", "highlight": true },
+            { "name": "txbypass", "highlight": true },
+            { "name": "errlogreturn", "highlight": true },
             "gormreuse",
             "zerologlintctx",
             "goroutinectx"
@@ -21,8 +21,8 @@
         {
           "title": "Library",
           "repos": [
-            { "name": "dbstick", "highlight": true },
             { "name": "collect", "highlight": true },
+            { "name": "dbstick", "highlight": true },
             "feature",
             "go-skill-embed",
             "whisper.go",
@@ -35,7 +35,7 @@
           "title": "Tool",
           "repos": [
             { "name": "suve", "highlight": true },
-            { "name": "tepra.tm2", "highlight": true },
+            "tepra.tm2",
             "pkgsight",
             "ctxweaver",
             "sql-http-proxy",
